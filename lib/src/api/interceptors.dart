@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:crypto/crypto.dart';
 import 'dart:convert';
-import 'package:package_info_plus/package_info_plus.dart';
+import 'app_id_native.dart' if (dart.library.js_interop) 'app_id_web.dart';
 
 class PackageInfoInterceptors extends Interceptor {
   const PackageInfoInterceptors(this.appId);
@@ -14,8 +14,7 @@ class PackageInfoInterceptors extends Interceptor {
     if (appId != null) {
       _appId = appId;
     } else if (_appId == null && appId == null) {
-      PackageInfo packageInfo = await PackageInfo.fromPlatform();
-      _appId = packageInfo.packageName;
+      _appId = await resolveAppId();
     }
     options.queryParameters.addAll({
       'app_id': _appId,

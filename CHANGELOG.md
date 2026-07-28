@@ -74,7 +74,7 @@ iOS `>=13.0` and macOS `>=10.15` onto every consumer. This package uses
 exactly one symbol from it (`PackageInfo.fromPlatform().packageName`, as a
 fallback when no `appId` is supplied), which does not justify that cost.
 
-## [2.1.1]
+## [2.2.0]
 
 - Added a root `analysis_options.yaml` applying `package:flutter_lints`, which
   was declared as a dev dependency but never actually enabled.
@@ -88,5 +88,28 @@ fallback when no `appId` is supplied), which does not justify that cost.
 - Replaced bare `@deprecated` annotations with `@Deprecated('...')` messages
   across the legacy API surface.
 - Applied `dart format` to `lib/`.
+
+### WASM compatibility
+
+The package is now WASM-compatible. `package_info_plus` is reached through a
+conditional import (`app_id_native.dart` / `app_id_web.dart`) instead of being
+imported directly.
+
+This was necessary because `package_info_plus` unconditionally exports a
+`dart:io` based Linux implementation from its entry point:
+
+```dart
+export 'src/package_info_plus_linux.dart';              // no condition
+export 'src/package_info_plus_windows.dart'
+    if (dart.library.js_interop) 'src/package_info_plus_web.dart';
+```
+
+That first export pulls `dart:io` into every target, including WASM. The
+problem is present in `10.2.1` as well, so upgrading does not avoid it.
+
+**Behaviour change on web:** the automatic `appId` fallback is not available
+on web or WASM, because `package_info_plus` cannot be imported there at all.
+Web callers should pass `appId` explicitly to `BaatoAPI.configure()`. All
+other platforms are unaffected and keep the automatic fallback.
 
 No public API changes.
