@@ -54,3 +54,22 @@
 ## [2.0.1]
 - Upgraded `dio` to the latest version
 - Added support for `appId` in API configuration
+
+## [2.1.0]
+
+- Upgraded dependencies:
+  - `dio`: `^5.9.0` → `^5.11.0`
+  - `crypto`: `^3.0.6` → `^3.0.7`
+  - `package_info_plus`: `^8.3.0` → `^8.3.1`
+  - `flutter_lints`: `^5.0.0` → `^6.0.0` (dev)
+- Declared the previously implicit `flutter: ">=3.19.0"` constraint.
+- No breaking changes. The public Dart API and the minimum Dart SDK
+  (`>=3.6.0`) are unchanged, so upgrading from `2.0.1` requires no source
+  or toolchain changes.
+
+`package_info_plus` is intentionally held at `8.3.x`. The `9.0.0` and
+`10.0.0` releases are breaking and would push Dart `>=3.10.0`, Flutter
+`>=3.38.1`, Android AGP `>=8.12.1` / Gradle `>=8.13` / Kotlin `2.2.0`,
+iOS `>=13.0` and macOS `>=10.15` onto every consumer. This package uses
+exactly one symbol from it (`PackageInfo.fromPlatform().packageName`, as a
+fallback when no `appId` is supplied), which does not justify that cost.

@@ -1,18 +1,19 @@
 name: baato_api
 description: Flutter package to consume Baato APIs. You can search for places, reverse geo code and request for directions for several modes of transportation, including bike, foot and car.
-version: 2.0.1
+version: 2.1.0
 homepage: https://github.com/baato/baato-flutter.git
 
 environment:
   sdk: ">=3.6.0 <4.0.0"
+  flutter: ">=3.19.0"
 
 dependencies:
   flutter:
     sdk: flutter
 
-  dio: ^5.9.0
-  crypto: ^3.0.6
-  package_info_plus: ^8.3.0
+  dio: ^5.11.0
+  crypto: ^3.0.7
+  package_info_plus: ^8.3.1
 
 dev_dependencies:
   flutter_test:
