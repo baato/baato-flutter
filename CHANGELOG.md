@@ -73,3 +73,20 @@
 iOS `>=13.0` and macOS `>=10.15` onto every consumer. This package uses
 exactly one symbol from it (`PackageInfo.fromPlatform().packageName`, as a
 fallback when no `appId` is supplied), which does not justify that cost.
+
+## [2.1.1]
+
+- Added a root `analysis_options.yaml` applying `package:flutter_lints`, which
+  was declared as a dev dependency but never actually enabled.
+- Resolved all 174 static analysis issues; `dart analyze` is now clean.
+- Removed leftover debug statements in `BaatoDirectionAPI` that printed the
+  full decoded response body on every directions request. These wrote
+  response payloads to stdout in release builds.
+- Library logging now uses `debugPrint` instead of `print`, so output is
+  suppressed in release builds. This covers both the opt-in `LogInterceptor`
+  and the internal error handler, which previously printed unconditionally.
+- Replaced bare `@deprecated` annotations with `@Deprecated('...')` messages
+  across the legacy API surface.
+- Applied `dart format` to `lib/`.
+
+No public API changes.
