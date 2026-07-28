@@ -6,7 +6,8 @@ import 'package:dio/dio.dart';
 ///
 /// Provides functionality to convert coordinates to place information using Baato API
 /// @deprecated This class is deprecated and will be removed in a future version
-@deprecated
+@Deprecated(
+    'Superseded by the BaatoAPI client. This will be removed in a future version.')
 class BaatoReverse {
   String accessToken;
   String? apiVersion = "1";
@@ -22,7 +23,8 @@ class BaatoReverse {
   /// To initialize Baato Reverse API parameters
   /// using [latLon] and [accessToken]
   /// @deprecated This constructor is deprecated and will be removed in a future version
-  @deprecated
+  @Deprecated(
+      'Superseded by the BaatoAPI client. This will be removed in a future version.')
   BaatoReverse.initialize({
     required this.latLon,
     required this.accessToken,
@@ -38,7 +40,8 @@ class BaatoReverse {
 
   /// Initialize Dio client for network requests
   /// @deprecated This method is deprecated and will be removed in a future version
-  @deprecated
+  @Deprecated(
+      'Superseded by the BaatoAPI client. This will be removed in a future version.')
   void _initializeDio() {
     _client = Dio(
       BaseOptions(baseUrl: apiBaseUrl ?? "https://api.baato.io/api/v1/reverse"),
@@ -49,7 +52,8 @@ class BaatoReverse {
   ///
   /// Converts geographic coordinates to place information
   /// @deprecated This method is deprecated and will be removed in a future version
-  @deprecated
+  @Deprecated(
+      'Superseded by the BaatoAPI client. This will be removed in a future version.')
   Future<PlaceResponse> reverseGeocode() async {
     Map responseBody;
     PlaceResponse returnable;
@@ -76,7 +80,8 @@ class BaatoReverse {
   ///
   /// Creates a map of query parameters including authentication details
   /// @deprecated This method is deprecated and will be removed in a future version
-  @deprecated
+  @Deprecated(
+      'Superseded by the BaatoAPI client. This will be removed in a future version.')
   Map<String, dynamic> getQueryParams() {
     var queryParams = {
       "key": accessToken,
@@ -85,12 +90,13 @@ class BaatoReverse {
     };
     if (radius != null) queryParams['radius'] = radius!;
     if (limit != null) queryParams['limit'] = limit!;
-    if (appId != null && securityCode != null)
+    if (appId != null && securityCode != null) {
       queryParams['hash'] = BaatoUtils().generateHash(
         appId.toString(),
         accessToken,
         securityCode.toString(),
       );
+    }
     return queryParams;
   }
 }

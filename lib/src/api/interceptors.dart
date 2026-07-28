@@ -13,8 +13,7 @@ class PackageInfoInterceptors extends Interceptor {
       RequestOptions options, RequestInterceptorHandler handler) async {
     if (appId != null) {
       _appId = appId;
-    } 
-    else if (_appId == null && appId == null) {
+    } else if (_appId == null && appId == null) {
       PackageInfo packageInfo = await PackageInfo.fromPlatform();
       _appId = packageInfo.packageName;
     }
@@ -49,7 +48,7 @@ class KeyHashInterceptors extends Interceptor {
     var key = utf8.encode(securityCode);
     var messageBytes = utf8.encode(appId + accessToken);
 
-    Hmac hmac = new Hmac(sha512, key);
+    Hmac hmac = Hmac(sha512, key);
     Digest digest = hmac.convert(messageBytes);
 
     return digest.toString();

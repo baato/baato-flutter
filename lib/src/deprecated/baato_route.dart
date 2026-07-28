@@ -6,7 +6,8 @@ import 'package:dio/dio.dart';
 ///
 /// Provides functionality to get route directions using Baato API
 /// @deprecated This class is deprecated and will be removed in a future version
-@deprecated
+@Deprecated(
+    'Superseded by the BaatoAPI client. This will be removed in a future version.')
 class BaatoRoute {
   String accessToken;
   String? apiVersion = "1";
@@ -22,7 +23,8 @@ class BaatoRoute {
   /// To initialize Baato Route API parameters
   /// using [mode],[points] and [accessToken]
   /// @deprecated This constructor is deprecated and will be removed in a future version
-  @deprecated
+  @Deprecated(
+      'Superseded by the BaatoAPI client. This will be removed in a future version.')
   BaatoRoute.initialize({
     required this.accessToken,
     required this.mode,
@@ -39,7 +41,8 @@ class BaatoRoute {
 
   /// Initialize Dio client for network requests
   /// @deprecated This method is deprecated and will be removed in a future version
-  @deprecated
+  @Deprecated(
+      'Superseded by the BaatoAPI client. This will be removed in a future version.')
   void _initializeDio() {
     _client = Dio(
       BaseOptions(
@@ -52,7 +55,8 @@ class BaatoRoute {
   ///
   /// Fetches route directions from Baato API using the configured parameters
   /// @deprecated This method is deprecated and will be removed in a future version
-  @deprecated
+  @Deprecated(
+      'Superseded by the BaatoAPI client. This will be removed in a future version.')
   Future<RouteResponse> getRoutes() async {
     Map responseBody;
     RouteResponse returnable;
@@ -79,17 +83,19 @@ class BaatoRoute {
   ///
   /// Creates a map of query parameters including authentication details
   /// @deprecated This method is deprecated and will be removed in a future version
-  @deprecated
+  @Deprecated(
+      'Superseded by the BaatoAPI client. This will be removed in a future version.')
   Map<String, dynamic> getQueryParams() {
     var queryParams = {'key': accessToken, "mode": mode, "points[]": points};
     if (alternatives != null) queryParams['alternatives'] = alternatives!;
     if (instructions != null) queryParams['instructions'] = instructions!;
-    if (appId != null && securityCode != null)
+    if (appId != null && securityCode != null) {
       queryParams['hash'] = BaatoUtils().generateHash(
         appId.toString(),
         accessToken,
         securityCode.toString(),
       );
+    }
     return queryParams;
   }
 }

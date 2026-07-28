@@ -6,7 +6,8 @@ import 'package:dio/dio.dart';
 ///
 /// Provides functionality to search for places using Baato API
 /// @deprecated This class is deprecated and will be removed in a future version
-@deprecated
+@Deprecated(
+    'Superseded by the BaatoAPI client. This will be removed in a future version.')
 class BaatoSearch {
   String accessToken, query;
   String? appId;
@@ -23,7 +24,8 @@ class BaatoSearch {
   /// To initialize Baato Search API parameters
   /// using [query] and [accessToken]
   /// @deprecated This constructor is deprecated and will be removed in a future version
-  @deprecated
+  @Deprecated(
+      'Superseded by the BaatoAPI client. This will be removed in a future version.')
   BaatoSearch.initialize({
     required this.query,
     required this.accessToken,
@@ -42,7 +44,8 @@ class BaatoSearch {
 
   /// Initialize Dio client for network requests
   /// @deprecated This method is deprecated and will be removed in a future version
-  @deprecated
+  @Deprecated(
+      'Superseded by the BaatoAPI client. This will be removed in a future version.')
   void _initializeDio() {
     _client = Dio(
       BaseOptions(baseUrl: apiBaseUrl ?? "https://api.baato.io/api/v1/search"),
@@ -53,7 +56,8 @@ class BaatoSearch {
   ///
   /// Searches for places based on the query and other parameters
   /// @deprecated This method is deprecated and will be removed in a future version
-  @deprecated
+  @Deprecated(
+      'Superseded by the BaatoAPI client. This will be removed in a future version.')
   Future<SearchResponse> searchQuery() async {
     Map responseBody;
     SearchResponse returnable;
@@ -80,7 +84,8 @@ class BaatoSearch {
   ///
   /// Creates a map of query parameters including authentication details
   /// @deprecated This method is deprecated and will be removed in a future version
-  @deprecated
+  @Deprecated(
+      'Superseded by the BaatoAPI client. This will be removed in a future version.')
   Map<String, dynamic> getQueryParams() {
     var queryParams = {"key": accessToken, "q": query};
     if (type != null) queryParams['type'] = type!;
@@ -88,12 +93,13 @@ class BaatoSearch {
     if (limit != null) queryParams['limit'] = limit.toString();
     if (lat != null) queryParams['lat'] = lat.toString();
     if (lon != null) queryParams['lon'] = lon.toString();
-    if (appId != null && securityCode != null)
+    if (appId != null && securityCode != null) {
       queryParams['hash'] = BaatoUtils().generateHash(
         appId.toString(),
         accessToken,
         securityCode.toString(),
       );
+    }
     return queryParams;
   }
 }

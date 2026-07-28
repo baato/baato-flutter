@@ -91,9 +91,6 @@ class BaatoDirectionImpl implements BaatoDirectionAPI {
       queryParameters: queryParams,
     );
 
-    print(response.data);
-    print(">>>>");
-
     return response.data;
   }
 }

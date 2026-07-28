@@ -1,6 +1,7 @@
 /// @deprecated This class is deprecated and will be removed in a future version.
 /// Please use the newer models in the main package instead.
-@deprecated
+@Deprecated(
+    'Superseded by the BaatoAPI client. This will be removed in a future version.')
 class Instruction {
   Points? points;
   Annotation? annotation;
@@ -12,7 +13,8 @@ class Instruction {
   int? length;
 
   /// @deprecated This constructor is deprecated and will be removed in a future version.
-  @deprecated
+  @Deprecated(
+      'Superseded by the BaatoAPI client. This will be removed in a future version.')
   Instruction({
     this.points,
     this.annotation,
@@ -25,29 +27,28 @@ class Instruction {
   });
 
   /// @deprecated This factory is deprecated and will be removed in a future version.
-  @deprecated
+  @Deprecated(
+      'Superseded by the BaatoAPI client. This will be removed in a future version.')
   Instruction.fromJson(Map<String, dynamic> json) {
-    points =
-        json['points'] != null ? new Points.fromJson(json['points']) : null;
-    annotation =
-        json['annotation'] != null
-            ? new Annotation.fromJson(json['annotation'])
-            : null;
+    points = json['points'] != null ? Points.fromJson(json['points']) : null;
+    annotation = json['annotation'] != null
+        ? Annotation.fromJson(json['annotation'])
+        : null;
     sign = json['sign'];
     name = json['name'];
     distance = json['distance'];
     time = json['time'];
-    extraInfoJSON =
-        json['extraInfoJSON'] != null
-            ? new ExtraInfoJSON.fromJson(json['extraInfoJSON'])
-            : null;
+    extraInfoJSON = json['extraInfoJSON'] != null
+        ? ExtraInfoJSON.fromJson(json['extraInfoJSON'])
+        : null;
     length = json['length'];
   }
 
   /// @deprecated This method is deprecated and will be removed in a future version.
-  @deprecated
+  @Deprecated(
+      'Superseded by the BaatoAPI client. This will be removed in a future version.')
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = <String, dynamic>{};
     final points = this.points;
     final annotation = this.annotation;
     final extraInfoJSON = this.extraInfoJSON;
@@ -58,14 +59,14 @@ class Instruction {
     if (annotation != null) {
       data['annotation'] = annotation.toJson();
     }
-    data['sign'] = this.sign;
-    data['name'] = this.name;
-    data['distance'] = this.distance;
-    data['time'] = this.time;
+    data['sign'] = sign;
+    data['name'] = name;
+    data['distance'] = distance;
+    data['time'] = time;
     if (extraInfoJSON != null) {
       data['extraInfoJSON'] = extraInfoJSON.toJson();
     }
-    data['length'] = this.length;
+    data['length'] = length;
     return data;
   }
 
@@ -77,7 +78,8 @@ class Instruction {
 
 /// @deprecated This class is deprecated and will be removed in a future version.
 /// Please use the newer models in the main package instead.
-@deprecated
+@Deprecated(
+    'Superseded by the BaatoAPI client. This will be removed in a future version.')
 class Points {
   int? size;
   String? intervalString;
@@ -87,7 +89,8 @@ class Points {
   bool? empty;
 
   /// @deprecated This constructor is deprecated and will be removed in a future version.
-  @deprecated
+  @Deprecated(
+      'Superseded by the BaatoAPI client. This will be removed in a future version.')
   Points({
     this.size,
     this.intervalString,
@@ -98,7 +101,8 @@ class Points {
   });
 
   /// @deprecated This factory is deprecated and will be removed in a future version.
-  @deprecated
+  @Deprecated(
+      'Superseded by the BaatoAPI client. This will be removed in a future version.')
   Points.fromJson(Map<String, dynamic> json) {
     size = json['size'];
     intervalString = json['intervalString'];
@@ -109,15 +113,16 @@ class Points {
   }
 
   /// @deprecated This method is deprecated and will be removed in a future version.
-  @deprecated
+  @Deprecated(
+      'Superseded by the BaatoAPI client. This will be removed in a future version.')
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['size'] = this.size;
-    data['intervalString'] = this.intervalString;
-    data['immutable'] = this.immutable;
-    data['3D'] = this.b3D;
-    data['dimension'] = this.dimension;
-    data['empty'] = this.empty;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['size'] = size;
+    data['intervalString'] = intervalString;
+    data['immutable'] = immutable;
+    data['3D'] = b3D;
+    data['dimension'] = dimension;
+    data['empty'] = empty;
     return data;
   }
 
@@ -129,18 +134,21 @@ class Points {
 
 /// @deprecated This class is deprecated and will be removed in a future version.
 /// Please use the newer models in the main package instead.
-@deprecated
+@Deprecated(
+    'Superseded by the BaatoAPI client. This will be removed in a future version.')
 class Annotation {
   bool? empty;
   int? importance;
   String? message;
 
   /// @deprecated This constructor is deprecated and will be removed in a future version.
-  @deprecated
+  @Deprecated(
+      'Superseded by the BaatoAPI client. This will be removed in a future version.')
   Annotation({this.empty, this.importance, this.message});
 
   /// @deprecated This factory is deprecated and will be removed in a future version.
-  @deprecated
+  @Deprecated(
+      'Superseded by the BaatoAPI client. This will be removed in a future version.')
   Annotation.fromJson(Map<String, dynamic> json) {
     empty = json['empty'];
     importance = json['importance'];
@@ -148,12 +156,13 @@ class Annotation {
   }
 
   /// @deprecated This method is deprecated and will be removed in a future version.
-  @deprecated
+  @Deprecated(
+      'Superseded by the BaatoAPI client. This will be removed in a future version.')
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['empty'] = this.empty;
-    data['importance'] = this.importance;
-    data['message'] = this.message;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['empty'] = empty;
+    data['importance'] = importance;
+    data['message'] = message;
     return data;
   }
 
@@ -165,25 +174,29 @@ class Annotation {
 
 /// @deprecated This class is deprecated and will be removed in a future version.
 /// Please use the newer models in the main package instead.
-@deprecated
+@Deprecated(
+    'Superseded by the BaatoAPI client. This will be removed in a future version.')
 class ExtraInfoJSON {
   double? heading;
 
   /// @deprecated This constructor is deprecated and will be removed in a future version.
-  @deprecated
+  @Deprecated(
+      'Superseded by the BaatoAPI client. This will be removed in a future version.')
   ExtraInfoJSON({this.heading});
 
   /// @deprecated This factory is deprecated and will be removed in a future version.
-  @deprecated
+  @Deprecated(
+      'Superseded by the BaatoAPI client. This will be removed in a future version.')
   ExtraInfoJSON.fromJson(Map<String, dynamic> json) {
     heading = json['heading'];
   }
 
   /// @deprecated This method is deprecated and will be removed in a future version.
-  @deprecated
+  @Deprecated(
+      'Superseded by the BaatoAPI client. This will be removed in a future version.')
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['heading'] = this.heading;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['heading'] = heading;
     return data;
   }
 

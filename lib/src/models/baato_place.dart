@@ -126,16 +126,15 @@ class BaatoPlaceResponse {
   /// Creates a [BaatoPlaceResponse] from a JSON object.
   factory BaatoPlaceResponse.fromJson(dynamic json) {
     var responseDataJson = json['data'] as List;
-    List<BaatoPlace> _placeResults =
-        responseDataJson
-            .map((searchJson) => BaatoPlace.fromJson(searchJson))
-            .toList();
+    List<BaatoPlace> placeResults = responseDataJson
+        .map((searchJson) => BaatoPlace.fromJson(searchJson))
+        .toList();
 
     return BaatoPlaceResponse(
       json['timestamp'] as String,
       json['status'] as int,
       json['message'] as String,
-      _placeResults,
+      placeResults,
     );
   }
 

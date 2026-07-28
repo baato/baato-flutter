@@ -1,4 +1,6 @@
 /// This is latest export for the Baato API package
+library;
+
 export 'src/baato_api.dart';
 export 'src/models/export_model.dart';
 export 'src/api/export_api.dart';

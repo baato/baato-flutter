@@ -99,16 +99,15 @@ class BaatoSearchPlaceResponse {
   /// [json] - The JSON object containing the response data
   factory BaatoSearchPlaceResponse.fromJson(dynamic json) {
     var responseDataJson = json['data'] as List;
-    List<BaatoSearchPlace> _searchResults =
-        responseDataJson
-            .map((searchJson) => BaatoSearchPlace.fromJson(searchJson))
-            .toList();
+    List<BaatoSearchPlace> searchResults = responseDataJson
+        .map((searchJson) => BaatoSearchPlace.fromJson(searchJson))
+        .toList();
 
     return BaatoSearchPlaceResponse(
       json['timestamp'] as String,
       json['status'] as int,
       json['message'] as String,
-      _searchResults,
+      searchResults,
     );
   }
 

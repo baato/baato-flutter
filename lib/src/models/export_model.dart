@@ -1,5 +1,6 @@
 /// This file exports all models from the Baato API package
 /// for easier access by consumers of the library.
+library;
 
 export 'baato_coordinate.dart';
 export 'baato_place.dart';

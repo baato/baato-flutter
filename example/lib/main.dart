@@ -1,3 +1,5 @@
+// ignore_for_file: avoid_print
+
 import 'package:baato_api/baato_api.dart';
 
 // Visit https://baato.io/ to get your ACCESS token

@@ -47,7 +47,7 @@ class BaatoRoute {
     if (json['instructionList'] != null) {
       instructionList = <BaatoInstruction>[];
       json['instructionList'].forEach((v) {
-        instructionList?.add(new BaatoInstruction.fromJson(v));
+        instructionList?.add(BaatoInstruction.fromJson(v));
       });
     }
     if (decodePolyline && encodedPolyline != null) {
@@ -65,13 +65,13 @@ class BaatoRoute {
   ///
   /// Returns a Map containing the route data
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['encodedPolyline'] = this.encodedPolyline;
-    data['distanceInMeters'] = this.distanceInMeters;
-    data['timeInMs'] = this.timeInMs;
-    if (this.instructionList != null) {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['encodedPolyline'] = encodedPolyline;
+    data['distanceInMeters'] = distanceInMeters;
+    data['timeInMs'] = timeInMs;
+    if (instructionList != null) {
       data['instructionList'] =
-          this.instructionList?.map((v) => v.toJson()).toList();
+          instructionList?.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -149,7 +149,7 @@ class BaatoRouteResponse {
     bool decodePolyline = false,
   }) {
     var responseDataJson = json['data'] as List;
-    List<BaatoRoute> _routeResults = responseDataJson
+    List<BaatoRoute> routeResults = responseDataJson
         .map(
           (searchJson) => BaatoRoute.fromJson(
             searchJson,
@@ -162,7 +162,7 @@ class BaatoRouteResponse {
       json['timestamp'] as String,
       json['status'] as int,
       json['message'] as String,
-      _routeResults,
+      routeResults,
     );
   }
 

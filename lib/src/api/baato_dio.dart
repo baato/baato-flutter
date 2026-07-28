@@ -1,6 +1,7 @@
 import 'package:baato_api/src/api/baato_api_endpoints.dart';
 import 'package:baato_api/src/api/interceptors.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 
 /// A utility class for handling HTTP requests to the Baato API
 class BaatoDio {
@@ -65,7 +66,7 @@ class BaatoDio {
           requestBody: true,
           responseBody: true,
           error: true,
-          logPrint: (object) => print(object),
+          logPrint: (object) => debugPrint(object.toString()),
         ),
       );
     }
@@ -82,7 +83,8 @@ class BaatoDio {
     try {
       // Add hash if appId and securityCode are provided
 
-      final response = await _dio.get(endpoint.path, queryParameters:queryParameters);
+      final response =
+          await _dio.get(endpoint.path, queryParameters: queryParameters);
       return response;
     } on DioException catch (e) {
       _handleError(e);
@@ -101,11 +103,8 @@ class BaatoDio {
     Map<String, dynamic>? queryParameters,
   }) async {
     try {
-      final response = await _dio.post(
-        endpoint.path,
-        data: data,
-        queryParameters: queryParameters
-      );
+      final response = await _dio.post(endpoint.path,
+          data: data, queryParameters: queryParameters);
       return response;
     } on DioException catch (e) {
       _handleError(e);
@@ -116,10 +115,10 @@ class BaatoDio {
   /// Handles errors from Dio requests
   void _handleError(DioException error) {
     if (error.response != null) {
-      print('Error Status: ${error.response?.statusCode}');
-      print('Error Data: ${error.response?.data}');
+      debugPrint('Error Status: ${error.response?.statusCode}');
+      debugPrint('Error Data: ${error.response?.data}');
     } else {
-      print('Error Message: ${error.message}');
+      debugPrint('Error Message: ${error.message}');
     }
   }
 
